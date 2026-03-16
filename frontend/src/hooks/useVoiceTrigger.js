@@ -35,7 +35,7 @@ export default function useVoiceTrigger(triggerPhrase = "remind me to buy milk")
         console.log(`Trigger phrase "${triggerPhrase}" detected!`);
         // Silently trigger the backend alert
         try {
-          await fetch('http://localhost:5000/api/alerts', {
+          await fetch(`${import.meta.env.VITE_API_URL}/api/alerts`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ source: 'Voice', location: { lat: 0, lng: 0 } })

@@ -146,7 +146,7 @@ export default function SafeRouteMap() {
           <button 
             onClick={async () => {
               try {
-                await fetch('http://localhost:5000/api/alerts', {
+                await fetch(`${import.meta.env.VITE_API_URL}/api/alerts`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ source: 'SafeRouteMap', location: { lat: 0, lng: 0 } })

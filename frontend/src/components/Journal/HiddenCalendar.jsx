@@ -25,7 +25,7 @@ export default function HiddenCalendar() {
   const verifyPin = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('http://localhost:5000/api/auth/verify-pin', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/verify-pin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ export default function HiddenCalendar() {
 
   const fetchJournalEntry = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/journal', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/journal`, {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('safe_spaces_token')}` }
       });
       const data = await res.json();
@@ -70,7 +70,7 @@ export default function HiddenCalendar() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await fetch('http://localhost:5000/api/journal', {
+      await fetch(`${import.meta.env.VITE_API_URL}/api/journal`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
